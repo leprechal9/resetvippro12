@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FinancePro | VIP UNLOCKED 💎</title>
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/2489/2489756.png">
+    <meta name="theme-color" content="#4f46e5">
+    <link rel="manifest" href="data:application/manifest+json,{%22name%22:%22FinancePro%20VIP%22,%22short_name%22:%22FinancePro%22,%22start_url%22:%22.%22,%22display%22:%22standalone%22,%22background_color%22:%22#0f172a%22,%22theme_color%22:%22#4f46e5%22,%22icons%22:[{%22src%22:%22https://cdn-icons-png.flaticon.com/512/2489/2489756.png%22,%22sizes%22:%22512x512%22,%22type%22:%22image/png%22}]}">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --success: #10b981;
+            --danger: #ef4444;
+            --bg: #f8fafc;
+            --sidebar: #ffffff;
+            --text: #1e293b;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+        }
+
+        body.dark-mode {
+            --bg: #0f172a;
+            --sidebar: #1e293b;
+            --text: #f8fafc;
+            --card-bg: #1e293b;
+            --border: #334155;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background-color: var(--bg); color: var(--text); display: flex; height: 100vh; overflow: hidden; transition: 0.3s; }
+
+        /* --- SIDEBAR ORIGINAL --- */
+        .sidebar { width: 280px; background: var(--sidebar); border-right: 1px solid var(--border); padding: 35px 25px; display: flex; flex-direction: column; flex-shrink: 0; transition: 0.3s; z-index: 1000; }
+        .logo-container { display: flex; align-items: center; gap: 12px; margin-bottom: 50px; }
+        .logo-img { width: 45px; height: 45px; }
+        .logo-text { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+
+        nav { display: flex; flex-direction: column; gap: 10px; flex-grow: 1; }
+        .nav-link { border: none; background: none; padding: 16px; border-radius: 15px; text-align: left; cursor: pointer; color: #64748b; font-weight: 600; display: flex; align-items: center; gap: 15px; transition: 0.3s; font-size: 1rem; }
+        body.dark-mode .nav-link { color: #94a3b8; }
+        .nav-link:hover, .nav-link.active { background: rgba(79, 70, 229, 0.1); color: var(--primary); }
+        .nav-link.btn-danger-nav { color: var(--danger); }
+
+        /* --- INFO PRO NO RODAPÉ DA SIDEBAR --- */
+        .sidebar-footer { margin-top: auto; padding-top: 20px; border-top: 1px solid var(--border); }
+        .badge-pro-active { background: linear-gradient(45deg, #4f46e5, #818cf8); color: white; padding: 15px; border-radius: 15px; text-align: center; font-size: 0.85rem; font-weight: bold; box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3); }
+
+        /* --- CONTEÚDO --- */
+        .main-content { flex: 1; padding: 50px; overflow-y: auto; display: flex; justify-content: center; }
+        .container-central { width: 100%; max-width: 900px; }
+        
+        .chart-container { background: var(--card-bg); padding: 30px; border-radius: 35px; border: 1px solid var(--border); margin-bottom: 40px; height: 350px; }
+        
+        .cards-resumo { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px; margin-bottom: 40px; }
+        .card { background: var(--card-bg); padding: 30px; border-radius: 30px; border: 1px solid var(--border); box-shadow: 0 4px 20px rgba(0,0,0,0.03); }
+        .card h2 { font-size: 2rem; margin-top: 10px; }
+
+        /* SUGESTÕES */
+        .sugestoes-container { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+        .sugestao-chip { background: var(--card-bg); border: 1px solid var(--border); padding: 12px 18px; border-radius: 50px; cursor: pointer; font-size: 0.9rem; color: var(--text); font-weight: 500; }
+        .sugestao-chip:hover { background: var(--primary); color: white; border-color: var(--primary); }
+
+        .item-transacao { display: flex; align-items: center; padding: 22px; background: var(--card-bg); border-radius: 22px; margin-bottom: 15px; border: 1px solid var(--border); }
+
+        input { width: 100%; padding: 20px; border: 2px solid var(--border); border-radius: 18px; font-size: 1.1rem; margin-bottom: 20px; outline: none; background: var(--card-bg); color: var(--text); }
+        .btn-confirmar { width: 100%; padding: 22px; color: white; border: none; border-radius: 18px; font-weight: bold; font-size: 1.2rem; cursor: pointer; background: var(--primary); }
+
+        .app-version { text-align: center; margin-top: 40px; color: #94a3b8; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+
+        .hidden { display: none !important; }
+
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+            .sidebar { width: 100%; height: auto; padding: 10px; position: fixed; bottom: 0; flex-direction: row; border-top: 1px solid var(--border); }
+            .logo-container, .sidebar-footer { display: none; }
+            nav { flex-direction: row; width: 100%; }
+            .nav-link { flex-direction: column; font-size: 0.7rem; padding: 10px; flex: 1; align-items: center; }
+            .main-content { padding: 30px 20px 120px 20px; }
+        }
+    </style>
+</head>
+<body class="dark-mode">
+
+    <aside class="sidebar">
+        <div class="logo-container">
+            <img src="https://cdn-icons-png.flaticon.com/512/2489/2489756.png" class="logo-img">
+            <div class="logo-text">FinancePro 💎</div>
+        </div>
+        <nav>
+            <button onclick="mostrarTela('dashboard')" class="nav-link active"><i class="fas fa-chart-line"></i> <span>Dashboard 📊</span></button>
+            <button onclick="mostrarTela('entrada')" class="nav-link"><i class="fas fa-plus-circle"></i> <span>Ganho 💰</span></button>
+            <button onclick="mostrarTela('saida')" class="nav-link btn-danger-nav"><i class="fas fa-minus-circle"></i> <span>Gasto 💸</span></button>
+            <button onclick="toggleTheme()" class="nav-link" style="color: #eab308"><i class="fas fa-adjust"></i> <span>Trocar Tema 🌓</span></button>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <div class="badge-pro-active">
+                <i class="fas fa-crown"></i> VIP UNLOCKED<br>
+                <span style="font-size: 0.6rem; opacity: 0.8; font-weight: normal;">ACESSO VITALÍCIO ATIVO</span>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="container-central">
+            <div id="tela-dashboard" class="tela">
+                <h1>Painel de Controle 🏦</h1>
+                <div class="chart-container"><canvas id="meuGrafico"></canvas></div>
+
+                <div class="cards-resumo">
+                    <div class="card" style="border-top: 8px solid var(--success)"><small>➕ Entradas</small><h2 id="tot-ent" style="color: var(--success)">R$ 0,00</h2></div>
+                    <div class="card" style="border-top: 8px solid var(--danger)"><small>➖ Saídas</small><h2 id="tot-sai" style="color: var(--danger)">R$ 0,00</h2></div>
+                    <div class="card" style="border-top: 8px solid var(--primary)"><small>💰 Saldo Atual</small><h2 id="tot-sal">R$ 0,00</h2></div>
+                </div>
+
+                <h3>Movimentações 📝</h3>
+                <div id="lista" style="margin-top: 20px;"></div>
+
+                <div class="app-version">
+                    FinancePro Premium v4.2.0 — <span style="color: var(--success)">Licença Pro Ativada 💎</span>
+                </div>
+            </div>
+
+            <div id="tela-entrada" class="tela hidden">
+                <h1>Novo Ganho 💰</h1>
+                <div class="sugestoes-container">
+                    <div class="sugestao-chip" onclick="setDesc('entrada', 'Salário 💼')">Salário 💼</div>
+                    <div class="sugestao-chip" onclick="setDesc('entrada', 'Pix Recebido 💸')">Pix Recebido 💸</div>
+                    <div class="sugestao-chip" onclick="setDesc('entrada', 'Venda Extra 💰')">Venda Extra 💰</div>
+                </div>
+                <input type="text" id="d-ent" placeholder="Descrição do ganho">
+                <input type="number" id="v-ent" placeholder="R$ 0,00">
+                <button onclick="salvar('entrada')" class="btn-confirmar" style="background: var(--success);">Confirmar Ganho ✅</button>
+            </div>
+
+            <div id="tela-saida" class="tela hidden">
+                <h1>Novo Gasto 💸</h1>
+                <div class="sugestoes-container">
+                    <div class="sugestao-chip" onclick="setDesc('saida', 'Mercado 🛒')">Mercado 🛒</div>
+                    <div class="sugestao-chip" onclick="setDesc('saida', 'Aluguel 🏠')">Aluguel 🏠</div>
+                    <div class="sugestao-chip" onclick="setDesc('saida', 'Ifood 🍔')">Ifood 🍔</div>
+                    <div class="sugestao-chip" onclick="setDesc('saida', 'Uber/Gasolina 🚗')">Transporte 🚗</div>
+                    <div class="sugestao-chip" onclick="setDesc('saida', 'Luz/Água/Net ⚡')">Contas ⚡</div>
+                </div>
+                <input type="text" id="d-sai" placeholder="Descrição do gasto">
+                <input type="number" id="v-sai" placeholder="R$ 0,00">
+                <button onclick="salvar('saida')" class="btn-confirmar" style="background: var(--danger);">Confirmar Gasto 🔴</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let dados = JSON.parse(localStorage.getItem('fin_v_master_vip')) || [];
+        let chart;
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+            location.reload();
+        }
+
+        function setDesc(tipo, texto) { document.getElementById(tipo === 'entrada' ? 'd-ent' : 'd-sai').value = texto; }
+
+        function salvar(tipo) {
+            const p = tipo === 'entrada' ? 'ent' : 'sai';
+            const v = document.getElementById(`v-${p}`).value;
+            const d = document.getElementById(`d-${p}`).value;
+            if(!v || !d) return;
+            dados.push({ id: Date.now(), desc: d, val: parseFloat(v), tipo: tipo });
+            localStorage.setItem('fin_v_master_vip', JSON.stringify(dados));
+            location.reload();
+        }
+
+        function render() {
+            const lista = document.getElementById('lista');
+            let e = 0, s = 0;
+            dados.sort((a,b) => b.id - a.id).forEach(d => {
+                if(d.tipo === 'entrada') e += d.val; else s += d.val;
+                lista.innerHTML += `
+                    <div class="item-transacao">
+                        <div style="font-size: 1.8rem; margin-right: 20px">${d.tipo === 'entrada' ? '💰' : '💸'}</div>
+                        <div style="flex:1"><strong>${d.desc}</strong></div>
+                        <div style="font-weight:bold; font-size:1.2rem; color:${d.tipo === 'entrada' ? 'var(--success)' : 'var(--danger)'}">
+                            R$ ${d.val.toFixed(2)}
+                        </div>
+                    </div>`;
+            });
+            document.getElementById('tot-ent').innerText = `R$ ${e.toFixed(2)}`;
+            document.getElementById('tot-sai').innerText = `R$ ${s.toFixed(2)}`;
+            document.getElementById('tot-sal').innerText = `R$ ${(e - s).toFixed(2)}`;
+            return {e, s};
+        }
+
+        function mostrarTela(t) {
+            document.querySelectorAll('.tela').forEach(el => el.classList.add('hidden'));
+            document.getElementById('tela-' + t).classList.remove('hidden');
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+        }
+
+        window.onload = () => {
+            if(localStorage.getItem('theme') === 'light') document.body.classList.remove('dark-mode');
+            const ctx = document.getElementById('meuGrafico').getContext('2d');
+            const isDark = document.body.classList.contains('dark-mode');
+            chart = new Chart(ctx, { 
+                type: 'bar', 
+                data: { labels: ['Ganhos 💰', 'Gastos 💸'], datasets: [{ data: [0, 0], backgroundColor: ['#10b981', '#ef4444'], borderRadius: 15 }] },
+                options: { 
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { y: { ticks: { color: isDark ? '#94a3b8' : '#64748b' }, grid: { color: 'rgba(128,128,128,0.1)' } }, x: { ticks: { color: isDark ? '#94a3b8' : '#64748b' } } }
+                }
+            });
+            const res = render();
+            chart.data.datasets[0].data = [res.e, res.s];
+            chart.update();
+        };
+    </script>
+</body>
+</html>
